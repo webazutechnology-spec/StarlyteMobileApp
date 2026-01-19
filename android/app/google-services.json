@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "210025983607",
+    "project_id": "starlytemobile-9a596",
+    "storage_bucket": "starlytemobile-9a596.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:210025983607:android:ce4e56553e5245415de072",
+        "android_client_info": {
+          "package_name": "com.starlyte.mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQxMyFKOQ6vB8iKPPG-ByeqHX-EOwWI68"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
