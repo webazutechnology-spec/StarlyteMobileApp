@@ -171,17 +171,17 @@ class _HomePageState extends State<HomePage> {
                 elevation: 0,
                 centerTitle: false,
                 automaticallyImplyLeading: false,
-                backgroundColor: Theme.of(context).highlightColor,
-                title: Image.asset(
-                  // Conditional: Dark theme में logoDark, light में logoLight
-                  Provider.of<ThemeController>(context, listen: false).darkTheme
-                      ? Images
-                          .logoWithNameImageWhite // Dark theme logo (light colors for visibility)
-                      : Images
-                          .logoWithNameImage, // Light theme logo (dark colors for visibility)
-                  height: 35,
-                  // Optional: Width add if needed, e.g., width: 120,
-                  // Optional: Error handling - fallback to default
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                toolbarHeight: 60,
+                title: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: Image.asset(
+                    Provider.of<ThemeController>(context, listen: false).darkTheme
+                        ? Images.logoWithNameImageWhite
+                        : Images.logoWithNameImage,
+                    height: 35,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
               SliverToBoxAdapter(
@@ -219,10 +219,17 @@ class _HomePageState extends State<HomePage> {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const BannersWidget(),
+                      // Main Banners - Full Width with Increased Height
+                      Container(
+                        width: double.infinity,
+                        constraints: const BoxConstraints(
+                          minHeight: 250,
+                        ),
+                        child: const BannersWidget(),
+                      ),
                       const SizedBox(height: Dimensions.paddingSizeDefault),
                       const CategoryListWidget(isHomePage: true),
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
+                      const SizedBox(height: Dimensions.paddingSizeSmall),
                       Consumer<FlashDealController>(
                           builder: (context, megaDeal, child) {
                         return megaDeal.flashDeal == null
@@ -263,25 +270,24 @@ class _HomePageState extends State<HomePage> {
                                                 context) ??
                                             '',
                                         style: textRegular.copyWith(
-                                            color: Provider.of<ThemeController>(
-                                                        context,
-                                                        listen: false)
-                                                    .darkTheme
-                                                ? Theme.of(context).hintColor
-                                                : Theme.of(context)
-                                                    .primaryColor,
+                                            color: Theme.of(context).hintColor,
                                             fontSize:
-                                                Dimensions.fontSizeDefault),
+                                                Dimensions.fontSizeSmall),
                                         textAlign: TextAlign.center,
                                       ),
                                     ),
                                     const SizedBox(
                                         height: Dimensions.paddingSizeSmall),
-                                    const FlashDealsListWidget()
+                                    const Padding(  
+                                      padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                                      child: FlashDealsListWidget(),
+                                    ),
                                   ])
                                 : const SizedBox.shrink();
                       }),
-                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                      const SizedBox(height: Dimensions.paddingSizeSmall),
+                      
+                      // Featured Deals - Clean Design
                       Consumer<FeaturedDealController>(
                           builder: (context, featuredDealProvider, child) {
                         return featuredDealProvider.featuredDealProductList !=
@@ -290,25 +296,18 @@ class _HomePageState extends State<HomePage> {
                                     .featuredDealProductList!.isNotEmpty
                                 ? Column(
                                     children: [
-                                      Stack(children: [
-                                        Container(
-                                          width:
-                                              MediaQuery.of(context).size.width,
-                                          height: 150,
-                                          color: Provider.of<ThemeController>(
-                                                      context,
-                                                      listen: false)
-                                                  .darkTheme
-                                              ? Theme.of(context).highlightColor
-                                              : Theme.of(context)
-                                                  .colorScheme
-                                                  .onTertiary,
+                                      Container(
+                                        width:
+                                            MediaQuery.of(context).size.width,
+                                        decoration: BoxDecoration(
+                                          color: Theme.of(context)
+                                              .scaffoldBackgroundColor,
                                         ),
-                                        Column(children: [
+                                        child: Column(children: [
                                           Padding(
                                             padding: const EdgeInsets.symmetric(
-                                                vertical: Dimensions
-                                                    .paddingSizeDefault),
+                                                horizontal: Dimensions.paddingSizeDefault,
+                                                vertical: Dimensions.paddingSizeSmall),
                                             child: TitleRowWidget(
                                               title:
                                                   '${getTranslated('featured_deals', context)}',
@@ -319,20 +318,33 @@ class _HomePageState extends State<HomePage> {
                                                           const FeaturedDealScreenView())),
                                             ),
                                           ),
-                                          const FeaturedDealsListWidget(),
+                                          const Padding(
+                                            padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                                            child: FeaturedDealsListWidget(),
+                                          ),
                                         ]),
-                                      ]),
+                                      ),
                                       const SizedBox(
                                           height:
-                                              Dimensions.paddingSizeDefault),
+                                              Dimensions.paddingSizeLarge),
                                     ],
                                   )
                                 : const SizedBox.shrink()
                             : const FindWhatYouNeedShimmer();
                       }),
-                      const ClearanceListWidget(),
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
-                      //single banner
+                      
+                      // Clearance Sale - Minimalist
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                        child: const ClearanceListWidget(),
+                      ),
+                      const SizedBox(height: Dimensions.paddingSizeSmall),
+                      
+                      // Featured Products
+                      const FeaturedProductWidget(),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
+                      
+                      // Promotional Banner
                       Consumer<BannerController>(
                           builder: (context, footerBannerProvider, child) {
                         return footerBannerProvider.footerBannerList != null &&
@@ -340,15 +352,15 @@ class _HomePageState extends State<HomePage> {
                                     .footerBannerList!.isNotEmpty
                             ? Padding(
                                 padding: const EdgeInsets.symmetric(
-                                    horizontal: Dimensions.paddingSizeDefault),
+                                    horizontal: Dimensions.paddingSizeSmall),
                                 child: SingleBannersWidget(
                                     bannerModel: footerBannerProvider
                                         .footerBannerList?[0]))
                             : const SizedBox();
                       }),
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
-                      const FeaturedProductWidget(),
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
+                      
+                      // Top Sellers - Minimal Style
                       singleVendor
                           ? const SizedBox()
                           : Consumer<ShopController>(
@@ -360,16 +372,20 @@ class _HomePageState extends State<HomePage> {
                                               null &&
                                           topSellerProvider.topSellerModel!
                                               .sellers!.isNotEmpty))
-                                  ? TitleRowWidget(
-                                      title:
-                                          getTranslated('top_seller', context),
-                                      onTap: () => Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (_) =>
-                                                  const AllTopSellerScreen(
-                                                    title: 'top_stores',
-                                                  ))))
+                                  ? Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal:
+                                              Dimensions.paddingSizeDefault),
+                                      child: TitleRowWidget(
+                                        title:
+                                            getTranslated('top_seller', context),
+                                        onTap: () => Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (_) =>
+                                                    const AllTopSellerScreen(
+                                                      title: 'top_stores',
+                                                    )))))
                                   : const SizedBox();
                             }),
                       singleVendor
@@ -387,9 +403,7 @@ class _HomePageState extends State<HomePage> {
                                           topSellerProvider.topSellerModel!
                                               .sellers!.isNotEmpty))
                                   ? Padding(
-                                      padding: const EdgeInsets.only(
-                                          bottom:
-                                              Dimensions.paddingSizeDefault),
+                                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                                       child: SizedBox(
                                           height:
                                               ResponsiveHelper.isTab(context)
@@ -398,34 +412,54 @@ class _HomePageState extends State<HomePage> {
                                           child: const TopSellerWidget()))
                                   : const SizedBox();
                             }),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
+                      
+                      // Recommended Products
                       const Padding(
                           padding: EdgeInsets.only(
-                              bottom: Dimensions.paddingSizeDefault),
+                              bottom: Dimensions.paddingSizeLarge),
                           child: RecommendedProductWidget()),
+                      
+                      // Latest Products
                       const Padding(
                           padding: EdgeInsets.only(
-                              bottom: Dimensions.paddingSizeDefault),
+                              bottom: Dimensions.paddingSizeLarge),
                           child: LatestProductListWidget()),
+                      
+                      // Brands Section
                       if (configModel?.brandSetting == "1")
-                        TitleRowWidget(
-                          title: getTranslated('brand', context),
-                          onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (_) => const BrandsView())),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                          child: TitleRowWidget(
+                            title: getTranslated('brand', context),
+                            onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (_) => const BrandsView())),
+                          ),
                         ),
                       SizedBox(
                           height: configModel?.brandSetting == "1"
                               ? Dimensions.paddingSizeSmall
                               : 0),
                       if (configModel!.brandSetting == "1") ...[
-                        const BrandListWidget(isHomePage: true),
-                        const SizedBox(height: Dimensions.paddingSizeDefault),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                          child: const BrandListWidget(isHomePage: true),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
                       ],
+                      
+                      // Category Products
                       const HomeCategoryProductWidget(isHomePage: true),
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
-                      const FooterBannerSliderWidget(),
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
+                      
+                      // Footer Banner
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                        child: const FooterBannerSliderWidget(),
+                      ),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
                     ]),
               ),
               SliverPersistentHeader(

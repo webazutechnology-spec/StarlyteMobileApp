@@ -7,8 +7,6 @@ import 'package:flutter_sixvalley_ecommerce/utill/dimensions.dart';
 import 'package:flutter_sixvalley_ecommerce/common/basewidget/custom_image_widget.dart';
 import 'package:provider/provider.dart';
 
-
-
 class BannersWidget extends StatelessWidget {
   const BannersWidget({super.key});
 
@@ -21,13 +19,13 @@ class BannersWidget extends StatelessWidget {
           double width = MediaQuery.of(context).size.width;
           return Stack(children: [
             bannerProvider.mainBannerList != null ? bannerProvider.mainBannerList!.isNotEmpty ?
-            SizedBox(height: width * 0.4,width: width,
+            SizedBox(height: width * 0.55,width: width,
               child: Column(children: [
-                SizedBox(height: width * 0.33, width: width,
+                SizedBox(height: width * 0.50, width: width,
                   child: CarouselSlider.builder(
                     options: CarouselOptions(
                         aspectRatio: 4/1,
-                        viewportFraction: 0.8,
+                        viewportFraction: 1.0,
                         autoPlay: true,
                         pauseAutoPlayOnTouch: true,
                         pauseAutoPlayOnManualNavigate: true,
@@ -68,39 +66,6 @@ class BannersWidget extends StatelessWidget {
               ],
               ),
             ) : const SizedBox() : const BannerShimmer(),
-
-            if( bannerProvider.mainBannerList != null &&  bannerProvider.mainBannerList!.isNotEmpty)
-              Positioned(bottom: 0, left: 0, right: 0,
-                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Container(height: 7, width: 7,
-                    margin:  const EdgeInsets.symmetric(horizontal: 5.0),
-                    decoration:  BoxDecoration(color: Theme.of(context).primaryColor.withValues(alpha:0.2),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  Row(mainAxisAlignment: MainAxisAlignment.center,
-                    children: bannerProvider.mainBannerList!.map((banner) {
-                      int index = bannerProvider.mainBannerList!.indexOf(banner);
-                      return index == bannerProvider.currentIndex ? Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10,vertical: 3),
-                        margin: const EdgeInsets.symmetric(horizontal: 6.0),
-                        decoration: BoxDecoration(
-                            color:  Theme.of(context).primaryColor ,
-                            borderRadius: BorderRadius.circular(50)),
-                        child:  Text("${bannerProvider.mainBannerList!.indexOf(banner) + 1}/ ${bannerProvider.mainBannerList!.length}",
-                          style: const TextStyle(color: Colors.white,fontSize: 12),),
-                      ):const SizedBox();
-                    }).toList(),
-                  ),
-                  Container(height: 7, width: 7,
-                    margin:  const EdgeInsets.symmetric(horizontal: 5.0),
-                    decoration:  BoxDecoration(color: Theme.of(context).primaryColor.withValues(alpha:0.2),
-                      shape: BoxShape.circle,
-                    ),
-                  )
-                ],
-                ),
-              ),
           ],
           );
         },
