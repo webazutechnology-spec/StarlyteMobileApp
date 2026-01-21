@@ -10,6 +10,7 @@ import 'package:flutter_sixvalley_ecommerce/features/brand/controllers/brand_con
 import 'package:flutter_sixvalley_ecommerce/features/brand/screens/brands_screen.dart';
 import 'package:flutter_sixvalley_ecommerce/features/brand/widgets/brand_list_widget.dart';
 import 'package:flutter_sixvalley_ecommerce/features/cart/controllers/cart_controller.dart';
+import 'package:flutter_sixvalley_ecommerce/features/cart/screens/cart_screen.dart';
 import 'package:flutter_sixvalley_ecommerce/features/category/controllers/category_controller.dart';
 import 'package:flutter_sixvalley_ecommerce/features/category/widgets/category_list_widget.dart';
 import 'package:flutter_sixvalley_ecommerce/features/clearance_sale/widgets/clearance_sale_list_widget.dart';
@@ -177,12 +178,56 @@ class _HomePageState extends State<HomePage> {
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   child: Image.asset(
                     Provider.of<ThemeController>(context, listen: false).darkTheme
-                        ? Images.logoWithNameImageWhite
-                        : Images.logoWithNameImage,
-                    height: 35,
+                        ? Images.starlyteLogoWithName
+                        : Images.starlyteLogoDark,
+                    height: 50,
                     fit: BoxFit.contain,
                   ),
                 ),
+                actions: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(8.0, 8.0, 16.0, 8.0),
+                    child: InkWell(
+                      onTap: () {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => const CartScreen(showBackButton: true)));
+                      },
+                      child: Center(
+                        child: Stack(
+                          children: [
+                            Image.asset(
+                              Images.cartArrowDownImage,
+                              width: 30,
+                              height: 30,
+                              color: Theme.of(context).primaryColor,
+                            ),
+                            Positioned.fill(
+                              child: Consumer<CartController>(
+                                builder: (context, cartController, child) {
+                                  return cartController.cartList.isNotEmpty
+                                      ? Align(
+                                          alignment: Alignment.topRight,
+                                          child: CircleAvatar(
+                                            radius: 7,
+                                            backgroundColor: Theme.of(context).colorScheme.error,
+                                            child: Text(
+                                              cartController.cartList.length.toString(),
+                                              style: titilliumSemiBold.copyWith(
+                                                color: Theme.of(context).colorScheme.secondaryContainer,
+                                                fontSize: Dimensions.fontSizeExtraSmall,
+                                              ),
+                                            ),
+                                          ),
+                                        )
+                                      : const SizedBox();
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
               SliverToBoxAdapter(
                   child: Provider.of<SplashController>(context, listen: false)
@@ -227,9 +272,12 @@ class _HomePageState extends State<HomePage> {
                         ),
                         child: const BannersWidget(),
                       ),
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
-                      const CategoryListWidget(isHomePage: true),
-                      const SizedBox(height: Dimensions.paddingSizeSmall),
+                      const SizedBox(height: 0),
+                      Container(
+                        color: const Color.fromARGB(0, 255, 254, 254),
+                        child: const CategoryListWidget(isHomePage: true),
+                      ),
+                      const SizedBox(height: 4),
                       Consumer<FlashDealController>(
                           builder: (context, megaDeal, child) {
                         return megaDeal.flashDeal == null

@@ -17,18 +17,19 @@ class SquareButtonWidget extends StatelessWidget {
   final double? balance;
   final bool isLoyalty;
   final String? subTitle;
+  final bool isSmallIcon;
 
   const SquareButtonWidget({super.key, required this.image,
     required this.title, required this.navigateTo, required this.count,
     required this.hasCount, this.isWallet = false, this.balance, this.subTitle,
-    this.isLoyalty = false});
+    this.isLoyalty = false, this.isSmallIcon = false});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => navigateTo)),
       child: Column(children: [
-        Padding(padding: const EdgeInsets.all(8.0),
-          child: Container(width: 120, height: 90,
+        Padding(padding: const EdgeInsets.all(6.0),
+          child: Container(width: 100, height: 75,
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(10),
                 color: Provider.of<ThemeController>(context).darkTheme ?
                 Theme.of(context).primaryColor.withValues(alpha:.30) : Theme.of(context).primaryColor),
@@ -44,8 +45,8 @@ class SquareButtonWidget extends StatelessWidget {
                 child: SizedBox(width: 30, height: 30,child: Image.asset(image, color: Colors.white)),
               ):
 
-              Center(child: Padding(padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                  child: Image.asset(image, color:  Theme.of(context).colorScheme.secondaryContainer))),
+              Center(child: Padding(padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  child: Image.asset(image, width: isSmallIcon ? 30 : null, height: isSmallIcon ? 30 : null, color:  Theme.of(context).colorScheme.secondaryContainer))),
 
               if(isWallet)
                 Positioned(right: 10,bottom: 10,
@@ -66,7 +67,7 @@ class SquareButtonWidget extends StatelessWidget {
             ])),
         ),
         Text(title??'', maxLines: 1,overflow: TextOverflow.clip,
-            style: titilliumRegular.copyWith(fontSize: Dimensions.fontSizeDefault,
+            style: titilliumRegular.copyWith(fontSize: Dimensions.fontSizeSmall,
                 color: Theme.of(context).textTheme.bodyLarge?.color)),
       ]),
     );

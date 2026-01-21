@@ -7,6 +7,7 @@ import 'package:flutter_sixvalley_ecommerce/features/banner/widgets/footer_banne
 import 'package:flutter_sixvalley_ecommerce/features/banner/widgets/single_banner_widget.dart';
 import 'package:flutter_sixvalley_ecommerce/features/brand/controllers/brand_controller.dart';
 import 'package:flutter_sixvalley_ecommerce/features/cart/controllers/cart_controller.dart';
+import 'package:flutter_sixvalley_ecommerce/features/cart/screens/cart_screen.dart';
 import 'package:flutter_sixvalley_ecommerce/features/category/controllers/category_controller.dart';
 import 'package:flutter_sixvalley_ecommerce/features/category/widgets/category_list_widget.dart';
 import 'package:flutter_sixvalley_ecommerce/features/clearance_sale/widgets/clearance_sale_list_widget.dart';
@@ -170,7 +171,58 @@ class _AsterThemeHomeScreenState extends State<AsterThemeHomeScreen> {
               centerTitle: false,
               automaticallyImplyLeading: false,
               backgroundColor: Theme.of(context).highlightColor,
-              title: Image.asset(Images.logoWithNameImage, height: 35)),
+              title: Image.asset(
+                Provider.of<ThemeController>(context, listen: false).darkTheme
+                    ? Images.starlyteLogoWithName
+                    : Images.starlyteLogoDark,
+                height: 40,
+                fit: BoxFit.contain,
+              ),
+              actions: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8.0, 8.0, 16.0, 8.0),
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const CartScreen(showBackButton: true)));
+                    },
+                    child: Center(
+                      child: Stack(
+                        children: [
+                          Image.asset(
+                            Images.cartArrowDownImage,
+                            width: 32,
+                            height: 32,
+                            color: Theme.of(context).primaryColor,
+                          ),
+                          Positioned.fill(
+                            child: Consumer<CartController>(
+                              builder: (context, cartController, child) {
+                                return cartController.cartList.isNotEmpty
+                                    ? Align(
+                                        alignment: Alignment.topRight,
+                                        child: CircleAvatar(
+                                          radius: 8,
+                                          backgroundColor: Theme.of(context).colorScheme.error,
+                                          child: Text(
+                                            cartController.cartList.length.toString(),
+                                            style: titilliumSemiBold.copyWith(
+                                              color: Theme.of(context).colorScheme.secondaryContainer,
+                                              fontSize: Dimensions.fontSizeExtraSmall,
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    : const SizedBox();
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
 
           SliverToBoxAdapter(child: Provider.of<SplashController>(context, listen: false).configModel!.announcement!.status == '1'?
           Consumer<SplashController>(

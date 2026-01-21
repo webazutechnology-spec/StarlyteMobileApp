@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sixvalley_ecommerce/features/product/domain/models/home_category_product_model.dart';
 import 'package:flutter_sixvalley_ecommerce/features/product/screens/brand_and_category_product_screen.dart';
 import 'package:flutter_sixvalley_ecommerce/features/product_details/screens/product_details_screen.dart';
-import 'package:flutter_sixvalley_ecommerce/helper/responsive_helper.dart';
 import 'package:flutter_sixvalley_ecommerce/utill/dimensions.dart';
 import 'package:flutter_sixvalley_ecommerce/common/basewidget/product_widget.dart';
 import 'package:flutter_sixvalley_ecommerce/common/basewidget/title_row_widget.dart';
@@ -46,7 +45,7 @@ class HomeCategoryProductItemWidget extends StatelessWidget {
                       : homeCategoryProduct.products!.length,
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                   physics: const BouncingScrollPhysics(),
-                  crossAxisCount: ResponsiveHelper.isTab(context) ? 3 : 2,
+                  crossAxisCount: 2,
                   shrinkWrap: true,
                   itemBuilder: (BuildContext context, int i) {
                     return InkWell(onTap: () {
