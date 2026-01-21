@@ -42,7 +42,7 @@ ThemeData dark = ThemeData(
 
     // Other elements (generated, but override if needed)
     outline: Colors.orange[300]!, // Light orange outline (derived from primary)
-    shadow: Colors.black.withOpacity(0.5), // Subtle shadow for dark mode
+    shadow: Colors.black.withValues(alpha :0.5), // Subtle shadow for dark mode
     // primaryContainer and secondaryContainer are auto-generated from seed
     // (e.g., darker/lighter orange variants)
   ),

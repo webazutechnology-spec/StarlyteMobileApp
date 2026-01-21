@@ -31,7 +31,7 @@ ThemeData light({Color? primaryColor, Color? secondaryColor}) => ThemeData(
         tertiaryContainer: const Color(0xFFADC9F3),
         onTertiaryContainer: const Color(0xFF04BB7B),
         onPrimary: const Color(0xFF7FBBFF),
-        surface: const Color(0xFFF4F8FF).withOpacity(0.9),
+        surface: const Color(0xFFF4F8FF).withValues(alpha:0.9),
         onSecondary: secondaryColor ?? const Color.fromARGB(255, 0, 0, 0),
         error: const Color(0xFFFF4040), // Danger Color
         onSecondaryContainer: Colors.black87,

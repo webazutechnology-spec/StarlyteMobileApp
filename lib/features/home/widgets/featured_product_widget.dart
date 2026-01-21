@@ -40,7 +40,7 @@ class FeaturedProductWidget extends StatelessWidget {
             );
           },
           options: CarouselOptions(
-            height: 220,
+            height: 230,
             aspectRatio: 16 / 9,
             viewportFraction: 0.48,
             initialPage: 0,
