@@ -88,6 +88,7 @@ class _MoreScreenState extends State<MoreScreen> {
                         const SizedBox(height: Dimensions.paddingSizeDefault),
                         // Profile Info Card
                         Container(
+                          height: 150,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(
                               Theme.of(context).brightness == Brightness.dark ? 40 : 40,
@@ -106,7 +107,15 @@ class _MoreScreenState extends State<MoreScreen> {
                               ),
                             ],
                           ),
-                          child: const ProfileInfoSectionWidget(),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(
+                              Theme.of(context).brightness == Brightness.dark ? 20 : 20,
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 0.0),
+                              child: const ProfileInfoSectionWidget(),
+                            ),
+                          ),
                         ),
                       ],
                     ),

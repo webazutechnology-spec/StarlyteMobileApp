@@ -121,6 +121,20 @@ class ProductWidget extends StatelessWidget {
                         fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge?.color
                     ), maxLines: productNameLine, overflow: TextOverflow.ellipsis)),
 
+                // Minimum Order Quantity
+                if(productModel.minimumOrderQuantity != null && productModel.minimumOrderQuantity! > 0)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                    child: Text(
+                      'MOQ: ${productModel.minimumOrderQuantity}',
+                      style: textRegular.copyWith(
+                        fontSize: Dimensions.fontSizeSmall,
+                        color: Theme.of(context).primaryColor,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+
 
                 Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
                   ((productModel.discount != null && productModel.discount! > 0) || (productModel.clearanceSale?.discountAmount ?? 0) > 0) ?

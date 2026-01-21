@@ -196,8 +196,8 @@ class _HomePageState extends State<HomePage> {
                           children: [
                             Image.asset(
                               Images.cartArrowDownImage,
-                              width: 30,
-                              height: 30,
+                              width: 26,
+                              height: 26,
                               color: Theme.of(context).primaryColor,
                             ),
                             Positioned.fill(
