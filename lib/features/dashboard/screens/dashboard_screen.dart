@@ -14,7 +14,6 @@ import 'package:flutter_sixvalley_ecommerce/features/splash/controllers/splash_c
 import 'package:flutter_sixvalley_ecommerce/main.dart';
 import 'package:flutter_sixvalley_ecommerce/utill/dimensions.dart';
 import 'package:flutter_sixvalley_ecommerce/features/dashboard/widgets/app_exit_card_widget.dart';
-import 'package:flutter_sixvalley_ecommerce/features/chat/screens/inbox_screen.dart';
 import 'package:flutter_sixvalley_ecommerce/utill/images.dart';
 import 'package:flutter_sixvalley_ecommerce/features/home/screens/aster_theme_home_screen.dart';
 import 'package:flutter_sixvalley_ecommerce/features/home/screens/fashion_theme_home_screen.dart';
@@ -55,8 +54,7 @@ class DashBoardScreenState extends State<DashBoardScreen> {
             ? const HomePage() : (splashController.configModel!.activeTheme == "theme_aster")
             ? const AsterThemeHomeScreen(): const FashionThemeHomePage(),
       ),
-      NavigationModel(name: 'inbox', icon: Images.messageImage, screen: const InboxScreen(isBackButtonExist: false)),
-      NavigationModel(name: 'cart', icon: Images.cartArrowDownImage, screen: const CartScreen(showBackButton: false), showCartIcon: true),
+      NavigationModel(name: 'cart', icon: Images.cartImage, screen: const CartScreen(showBackButton: false), showCartIcon: true),
       NavigationModel(name: 'orders', icon: Images.shoppingImage, screen:  const OrderScreen(isBacButtonExist: false)),
       NavigationModel(name: 'more', icon: Images.moreImage, screen:  const MoreScreen()),
     ];

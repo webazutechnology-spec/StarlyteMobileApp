@@ -13,31 +13,47 @@ class MenuButtonWidget extends StatelessWidget {
   final Widget navigateTo;
   final bool isNotification;
   final bool isProfile;
+  final bool showDivider;
+  final bool isSmallIcon;
   const MenuButtonWidget({super.key, required this.image, required this.title, required this.navigateTo,
-    this.isNotification = false, this.isProfile = false});
+    this.isNotification = false, this.isProfile = false, this.showDivider = true, this.isSmallIcon = false});
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-        trailing: isNotification && Provider.of<AuthController>(context, listen: false).isLoggedIn() ? Consumer<NotificationController>(
-            builder: (context, notificationController, _) {
-              return CircleAvatar(radius: 12, backgroundColor: Theme.of(context).primaryColor,
-                child: Text(notificationController.notificationModel?.newNotificationItem.toString() ?? '0',
-                    style: textRegular.copyWith(color:  Theme.of(context).colorScheme.secondaryContainer, fontSize: Dimensions.fontSizeSmall)),
-              );}):
+    return Column(
+      children: [
+        ListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 0),
+            minLeadingWidth: 30,
+            trailing: isNotification && Provider.of<AuthController>(context, listen: false).isLoggedIn() ? Consumer<NotificationController>(
+                builder: (context, notificationController, _) {
+                  return CircleAvatar(radius: 12, backgroundColor: Theme.of(context).primaryColor,
+                    child: Text(notificationController.notificationModel?.newNotificationItem.toString() ?? '0',
+                        style: textRegular.copyWith(color:  Theme.of(context).colorScheme.secondaryContainer, fontSize: Dimensions.fontSizeSmall)),
+                  );}):
 
-        isProfile? Consumer<ProfileController>(
-            builder: (context, profileProvider, _) {
-              return CircleAvatar(radius: 12, backgroundColor: Theme.of(context).primaryColor,
-                  child: Text(profileProvider.userInfoModel?.referCount.toString() ?? '0',
-                      style: textRegular.copyWith(color:  Theme.of(context).colorScheme.secondaryContainer,
-                          fontSize: Dimensions.fontSizeSmall)));}):
-        const SizedBox(),
+            isProfile? Consumer<ProfileController>(
+                builder: (context, profileProvider, _) {
+                  return CircleAvatar(radius: 12, backgroundColor: Theme.of(context).primaryColor,
+                      child: Text(profileProvider.userInfoModel?.referCount.toString() ?? '0',
+                          style: textRegular.copyWith(color:  Theme.of(context).colorScheme.secondaryContainer,
+                              fontSize: Dimensions.fontSizeSmall)));}):
+            const SizedBox(),
 
 
-        leading: CustomAssetImageWidget(image, width: 25, height: 25, fit: BoxFit.fill,
-          color: Theme.of(context).primaryColor.withValues(alpha:.6),),
-        title: Text(title!, style: titilliumRegular.copyWith(fontSize: Dimensions.fontSizeLarge)),
-        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => navigateTo)));
+            leading: CustomAssetImageWidget(image, width: isSmallIcon ? 18 : 25, height: isSmallIcon ? 18 : 25, fit: BoxFit.fill,
+              color: Theme.of(context).primaryColor.withValues(alpha:.6),),
+            title: Text(title!, style: titilliumRegular.copyWith(fontSize: 16)),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => navigateTo))),
+        if(showDivider)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6.0),
+            child: Divider(
+              height: 1,
+              color: Colors.grey.withValues(alpha: 0.3),
+            ),
+          ),
+      ],
+    );
   }
 }

@@ -20,10 +20,7 @@ class CategoryWidget extends StatelessWidget {
         0 : Dimensions.homePagePadding),
       child: Column( children: [
 
-        Container(height: MediaQuery.of(context).size.width/6.5, width: MediaQuery.of(context).size.width/6.5, decoration: BoxDecoration(
-            border: Border.all(color: Theme.of(context).primaryColor.withValues(alpha:.125),width: .25),
-            borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
-            color: Theme.of(context).primaryColor.withValues(alpha:.125)),
+        Container(height: MediaQuery.of(context).size.width/6.5, width: MediaQuery.of(context).size.width/6.5,
           child: ClipRRect(borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
             child: CustomImageWidget(image: '${category.imageFullUrl?.path}'))),
 

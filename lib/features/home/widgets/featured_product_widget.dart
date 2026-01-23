@@ -7,7 +7,6 @@ import 'package:flutter_sixvalley_ecommerce/features/product/controllers/product
 import 'package:flutter_sixvalley_ecommerce/features/product/domain/models/product_model.dart';
 import 'package:flutter_sixvalley_ecommerce/features/product/enums/product_type.dart';
 import 'package:flutter_sixvalley_ecommerce/features/home/screens/view_all_product_screen.dart';
-import 'package:flutter_sixvalley_ecommerce/helper/responsive_helper.dart';
 import 'package:flutter_sixvalley_ecommerce/localization/language_constrants.dart';
 import 'package:flutter_sixvalley_ecommerce/utill/dimensions.dart';
 import 'package:provider/provider.dart';
@@ -32,23 +31,28 @@ class FeaturedProductWidget extends StatelessWidget {
           ),
         ),
 
-        SizedBox(
-          height: ResponsiveHelper.isTab(context)? MediaQuery.of(context).size.width * .58 : 320,
-          child: CarouselSlider.builder(
-            options: CarouselOptions(
-              viewportFraction: ResponsiveHelper.isTab(context)? .5 :.65,
-              autoPlay: false,
-              pauseAutoPlayOnTouch: true,
-              pauseAutoPlayOnManualNavigate: true,
-              enlargeFactor: 0.2,
-              enlargeCenterPage: true,
-              pauseAutoPlayInFiniteScroll: true,
-              disableCenter: true,
-            ),
-            itemCount: featuredProductModel?.products?.length ?? 0,
-            itemBuilder: (context, index, next) {
-              return ProductWidget(productModel: featuredProductModel!.products![index], productNameLine: 1);
-            },
+        CarouselSlider.builder(
+          itemCount: featuredProductModel?.products?.length ?? 0,
+          itemBuilder: (context, index, realIndex) {
+            return ProductWidget(
+              productModel: featuredProductModel!.products![index],
+              productNameLine: 1,
+            );
+          },
+          options: CarouselOptions(
+            height: 230,
+            aspectRatio: 16 / 9,
+            viewportFraction: 0.48,
+            initialPage: 0,
+            enableInfiniteScroll: true,
+            reverse: false,
+            autoPlay: true,
+            autoPlayInterval: const Duration(seconds: 3),
+            autoPlayAnimationDuration: const Duration(milliseconds: 800),
+            autoPlayCurve: Curves.fastOutSlowIn,
+            enlargeCenterPage: false,
+            onPageChanged: (index, reason) {},
+            scrollDirection: Axis.horizontal,
           ),
         ),
       ]) : featuredProductModel == null ? const SliderProductShimmerWidget() : const SizedBox();

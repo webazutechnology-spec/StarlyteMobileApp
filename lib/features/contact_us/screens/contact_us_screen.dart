@@ -1,5 +1,6 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_sixvalley_ecommerce/features/contact_us/controllers/contact_us_controller.dart';
 import 'package:flutter_sixvalley_ecommerce/features/contact_us/domain/models/contact_us_body.dart';
 import 'package:flutter_sixvalley_ecommerce/features/support/screens/support_ticket_screen.dart';
@@ -47,8 +48,127 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
               key: contactFormKey,
               autovalidateMode: AutovalidateMode.disabled,
               child: Column(children: [
-
+                const SizedBox(height: Dimensions.paddingSizeLarge),
+                
                 SizedBox(width: MediaQuery.of(context).size.width/2,child: Image.asset(Images.contactUsBg)),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
+                
+                // Modern Minimalist Contact Information Section
+                if (Provider.of<SplashController>(context, listen: false).configModel?.companyPhone != null && 
+                    Provider.of<SplashController>(context, listen: false).configModel!.companyPhone!.isNotEmpty ||
+                    Provider.of<SplashController>(context, listen: false).configModel?.companyEmail != null && 
+                    Provider.of<SplashController>(context, listen: false).configModel!.companyEmail!.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge),
+                    child: Column(
+                      children: [
+                        // Phone Number - Minimalist Design
+                        if (Provider.of<SplashController>(context, listen: false).configModel?.companyPhone != null && 
+                            Provider.of<SplashController>(context, listen: false).configModel!.companyPhone!.isNotEmpty)
+                          InkWell(
+                            onTap: () {
+                              launchUrl(Uri.parse('tel:${Provider.of<SplashController>(context, listen: false).configModel!.companyPhone}'));
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: Dimensions.paddingSizeSmall,
+                                horizontal: Dimensions.paddingSizeDefault,
+                              ),
+                              decoration: BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(
+                                    color: Theme.of(context).primaryColor.withValues(alpha: 0.2),
+                                    width: 1,
+                                  ),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          getTranslated('phone', context) ?? 'Phone',
+                                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                            color: Theme.of(context).hintColor,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          Provider.of<SplashController>(context, listen: false).configModel!.companyPhone ?? '',
+                                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Icon(
+                                    Icons.arrow_outward,
+                                    color: Theme.of(context).primaryColor,
+                                    size: 18,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        
+                        // Email - Minimalist Design
+                        if (Provider.of<SplashController>(context, listen: false).configModel?.companyEmail != null && 
+                            Provider.of<SplashController>(context, listen: false).configModel!.companyEmail!.isNotEmpty)
+                          InkWell(
+                            onTap: () {
+                              launchUrl(Uri.parse('mailto:${Provider.of<SplashController>(context, listen: false).configModel!.companyEmail}'));
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: Dimensions.paddingSizeSmall,
+                                horizontal: Dimensions.paddingSizeDefault,
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          getTranslated('email', context) ?? 'Email',
+                                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                            color: Theme.of(context).hintColor,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          Provider.of<SplashController>(context, listen: false).configModel!.companyEmail ?? '',
+                                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Icon(
+                                    Icons.arrow_outward,
+                                    color: Theme.of(context).primaryColor,
+                                    size: 18,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                
+                const SizedBox(height: Dimensions.paddingSizeDefault),
+                
                 CustomTextFieldWidget(
                   prefixIcon: Images.user,
                   controller: fullNameController,

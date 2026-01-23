@@ -8,7 +8,7 @@ import 'package:flutter_sixvalley_ecommerce/features/product/domain/models/produ
 import 'package:flutter_sixvalley_ecommerce/features/product/enums/product_type.dart';
 import 'package:flutter_sixvalley_ecommerce/helper/responsive_helper.dart';
 import 'package:flutter_sixvalley_ecommerce/localization/language_constrants.dart';
-import 'package:flutter_sixvalley_ecommerce/utill/dimensions.dart';
+//import 'package:flutter_sixvalley_ecommerce/utill/dimensions.dart';
 import 'package:flutter_sixvalley_ecommerce/common/basewidget/title_row_widget.dart';
 import 'package:provider/provider.dart';
 
@@ -28,14 +28,14 @@ class LatestProductListWidget extends StatelessWidget {
             onTap: ()=> Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewAllProductScreen(productType: ProductType.latestProduct))),
           ),
 
-          const SizedBox(height: Dimensions.paddingSizeSmall),
+          const SizedBox(height: 8),
 
 
           SizedBox(
-            height: ResponsiveHelper.isTab(context)? MediaQuery.of(context).size.width * .58 : 320,
+            height: ResponsiveHelper.isTab(context)? MediaQuery.of(context).size.width * .50 : 230,
             child: CarouselSlider.builder(
               options: CarouselOptions(
-                viewportFraction: ResponsiveHelper.isTab(context)? .5 :.65,
+                viewportFraction: ResponsiveHelper.isTab(context)? .5 :.45,
                 autoPlay: false,
                 pauseAutoPlayOnTouch: true,
                 pauseAutoPlayOnManualNavigate: true,

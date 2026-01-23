@@ -40,6 +40,7 @@ class MoreHorizontalSection extends StatelessWidget {
               navigateTo: const OfferProductListScreen(),
               count: 0,
               hasCount: false,
+              isSmallIcon: true,
             ),
 
             if(!isGuestMode && configModel?.walletStatus == 1)SquareButtonWidget(
@@ -84,6 +85,7 @@ class MoreHorizontalSection extends StatelessWidget {
               navigateTo: const CartScreen(),
               count: Provider.of<CartController>(context,listen: false).cartList.length,
               hasCount: true,
+              isSmallIcon: true,
             ),
 
             Consumer<WishListController>(builder: (context, wishListController, _) {
@@ -92,6 +94,7 @@ class MoreHorizontalSection extends StatelessWidget {
                 navigateTo: const WishListScreen(),
                 count: wishListController.wishList?.length ?? 0,
                 hasCount: (!isGuestMode  && (wishListController.wishList?.length ?? 0) > 0),
+                isSmallIcon: true,
               );
             }),
 
