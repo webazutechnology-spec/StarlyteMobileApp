@@ -17,45 +17,54 @@ class FeaturedProductWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Selector<ProductController, ProductModel?>(
-      selector: (ctx, productController)=> productController.featuredProductModel,
+        selector: (ctx, productController) =>
+            productController.featuredProductModel,
         builder: (context, featuredProductModel, _) {
-      return (featuredProductModel?.products?.isNotEmpty ?? false)  ? Column(children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: Dimensions.paddingSizeExtraSmall,
-            vertical: Dimensions.paddingSizeExtraSmall,
-          ),
-          child: TitleRowWidget(
-            title: getTranslated('featured_products', context),
-            onTap: ()=> Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewAllProductScreen(productType: ProductType.featuredProduct))),
-          ),
-        ),
-
-        CarouselSlider.builder(
-          itemCount: featuredProductModel?.products?.length ?? 0,
-          itemBuilder: (context, index, realIndex) {
-            return ProductWidget(
-              productModel: featuredProductModel!.products![index],
-              productNameLine: 1,
-            );
-          },
-          options: CarouselOptions(
-            height: 230,
-            aspectRatio: 16 / 9,
-            viewportFraction: 0.48,
-            initialPage: 0,
-            enableInfiniteScroll: true,
-            reverse: false,
-            autoPlay: true,
-            autoPlayInterval: const Duration(seconds: 3),
-            autoPlayAnimationDuration: const Duration(milliseconds: 800),
-            autoPlayCurve: Curves.fastOutSlowIn,
-            enlargeCenterPage: false,
-            onPageChanged: (index, reason) {},
-            scrollDirection: Axis.horizontal,
-          ),
-        ),
-      ]) : featuredProductModel == null ? const SliderProductShimmerWidget() : const SizedBox();
-    });
+          return (featuredProductModel?.products?.isNotEmpty ?? false)
+              ? Column(children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Dimensions.paddingSizeExtraSmall,
+                      vertical: Dimensions.paddingSizeExtraSmall,
+                    ),
+                    child: TitleRowWidget(
+                      title: getTranslated('featured_products', context),
+                      onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => const ViewAllProductScreen(
+                                  productType: ProductType.featuredProduct))),
+                    ),
+                  ),
+                  CarouselSlider.builder(
+                    itemCount: featuredProductModel?.products?.length ?? 0,
+                    itemBuilder: (context, index, realIndex) {
+                      return ProductWidget(
+                        productModel: featuredProductModel!.products![index],
+                        productNameLine: 1,
+                      );
+                    },
+                    options: CarouselOptions(
+                      height: 250,
+                      aspectRatio: 16 / 9,
+                      viewportFraction: 0.48,
+                      initialPage: 0,
+                      enableInfiniteScroll: true,
+                      reverse: false,
+                      autoPlay: true,
+                      autoPlayInterval: const Duration(seconds: 3),
+                      autoPlayAnimationDuration:
+                          const Duration(milliseconds: 800),
+                      autoPlayCurve: Curves.fastOutSlowIn,
+                      enlargeCenterPage: false,
+                      onPageChanged: (index, reason) {},
+                      scrollDirection: Axis.horizontal,
+                    ),
+                  ),
+                ])
+              : featuredProductModel == null
+                  ? const SliderProductShimmerWidget()
+                  : const SizedBox();
+        });
   }
 }
